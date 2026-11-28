@@ -24,6 +24,15 @@
         "lastUpdated": {
             "type": "date"
         },
+        "topic": {
+            "type": "enumeration",
+            "enum": ["cocktail_guides", "buying_guides", "thc_drinks", "behind_the_bar"],
+            "default": "cocktail_guides"
+        },
+        "FeaturedOrder": {
+            "type": "integer",
+            "min": 1
+        },
         "BlogPostBody": {
             "type": "richtext"
         },

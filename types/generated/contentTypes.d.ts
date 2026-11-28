@@ -547,6 +547,13 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     Date: Schema.Attribute.Date;
+    FeaturedOrder: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     lastUpdated: Schema.Attribute.Date;
     ListingCardImage: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
@@ -568,6 +575,10 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
     seoKeywords: Schema.Attribute.Text;
     TextPreviewSnippet: Schema.Attribute.Text;
     Title: Schema.Attribute.String;
+    topic: Schema.Attribute.Enumeration<
+      ['cocktail_guides', 'buying_guides', 'thc_drinks', 'behind_the_bar']
+    > &
+      Schema.Attribute.DefaultTo<'cocktail_guides'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
