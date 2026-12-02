@@ -883,7 +883,7 @@ export interface ApiReviewReview extends Struct.CollectionTypeSchema {
   attributes: {
     buyUrl: Schema.Attribute.String & Schema.Attribute.Required;
     category: Schema.Attribute.Enumeration<['thc_drinks', 'gear', 'drinks']> &
-      Schema.Attribute.DefaultTo<'thc_drinks'>;
+      Schema.Attribute.DefaultTo<'gear'>;
     cons: Schema.Attribute.JSON & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
