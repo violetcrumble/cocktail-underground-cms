@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bar_items",
+  "info": {
+    "singularName": "bar-item",
+    "pluralName": "bar-items",
+    "displayName": "Bar Item",
+    "description": "One bottle or ingredient on the My Bar checklist. Accounts save the key, so renaming an item here renames it for everyone."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "group": {
+      "type": "enumeration",
+      "enum": ["spirits", "liqueurs", "bitters", "syrups", "fresh", "mixers"],
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "matchWords": {
+      "type": "text"
+    },
+    "excludeWords": {
+      "type": "text"
+    }
+  }
+}
