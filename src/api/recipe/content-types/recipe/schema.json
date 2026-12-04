@@ -116,6 +116,9 @@
         "videoUploadDate": {
             "type": "datetime"
         },
+        "lastUpdated": {
+            "type": "date"
+        },
         "ratingCount": {
             "type": "integer",
             "default": 0,
