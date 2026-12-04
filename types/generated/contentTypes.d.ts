@@ -485,6 +485,85 @@ export interface ApiAffiliatePartnerAffiliatePartner
   };
 }
 
+export interface ApiBarGroupBarGroup extends Struct.CollectionTypeSchema {
+  collectionName: 'bar_groups';
+  info: {
+    description: "A heading on the My Bar checklist, with the Bar Items under it. Names and order are free to change. Don't change the handles spirits or bitters: recipe matching uses them.";
+    displayName: 'Bar Group';
+    pluralName: 'bar-groups';
+    singularName: 'bar-group';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    handle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    items: Schema.Attribute.Relation<'oneToMany', 'api::bar-item.bar-item'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::bar-group.bar-group'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiBarItemBarItem extends Struct.CollectionTypeSchema {
+  collectionName: 'bar_items';
+  info: {
+    description: 'One bottle or ingredient on the My Bar checklist, under a Bar Group. Accounts save the key, so never change a key; renaming an item here renames it for everyone.';
+    displayName: 'Bar Item';
+    pluralName: 'bar-items';
+    singularName: 'bar-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    barGroup: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::bar-group.bar-group'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    excludeWords: Schema.Attribute.Text;
+    key: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::bar-item.bar-item'
+    > &
+      Schema.Attribute.Private;
+    matchWords: Schema.Attribute.Text;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiBlogAuthorBlogAuthor extends Struct.CollectionTypeSchema {
   collectionName: 'blog_authors';
   info: {
@@ -1477,6 +1556,8 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::affiliate-partner.affiliate-partner': ApiAffiliatePartnerAffiliatePartner;
+      'api::bar-group.bar-group': ApiBarGroupBarGroup;
+      'api::bar-item.bar-item': ApiBarItemBarItem;
       'api::blog-author.blog-author': ApiBlogAuthorBlogAuthor;
       'api::blog-post.blog-post': ApiBlogPostBlogPost;
       'api::glossary-term.glossary-term': ApiGlossaryTermGlossaryTerm;

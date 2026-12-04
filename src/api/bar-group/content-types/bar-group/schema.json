@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bar_groups",
+  "info": {
+    "singularName": "bar-group",
+    "pluralName": "bar-groups",
+    "displayName": "Bar Group",
+    "description": "A heading on the My Bar checklist, with the Bar Items under it. Names and order are free to change. Don't change the handles spirits or bitters: recipe matching uses them."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "handle": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::bar-item.bar-item",
+      "mappedBy": "barGroup"
+    }
+  }
+}
