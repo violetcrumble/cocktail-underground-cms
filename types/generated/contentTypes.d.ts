@@ -890,6 +890,7 @@ export interface ApiRecipeRecipe extends Struct.CollectionTypeSchema {
     ingredients: Schema.Attribute.RichText;
     isShortformVideo: Schema.Attribute.Boolean;
     keywords: Schema.Attribute.Text;
+    lastUpdated: Schema.Attribute.Date;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
