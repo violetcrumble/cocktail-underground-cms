@@ -51,6 +51,8 @@ module.exports = ({ env }) => ({
   graphql: {
     config: {
       v4CompatibilityMode: env.bool('STRAPI_GRAPHQL_V4_COMPATIBILITY_MODE', true),
+      maxLimit: 1000,
+      depthLimit: 10,
     },
   },
 });
