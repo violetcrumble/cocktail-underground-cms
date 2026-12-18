@@ -63,6 +63,9 @@
         "seoDescription": {
             "type": "text"
         },
+        "searchTitle": {
+            "type": "string"
+        },
         "spirits": {
             "type": "relation",
             "relation": "manyToMany",

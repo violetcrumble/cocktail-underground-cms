@@ -973,6 +973,7 @@ export interface ApiRecipeRecipe extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::product.product'
     >;
+    searchTitle: Schema.Attribute.String;
     seoDescription: Schema.Attribute.Text;
     spirits: Schema.Attribute.Relation<'manyToMany', 'api::spirit.spirit'>;
     title: Schema.Attribute.String;
