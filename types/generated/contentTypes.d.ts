@@ -577,6 +577,7 @@ export interface ApiBarItemBarItem extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::bar-group.bar-group'
     >;
+    brands: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

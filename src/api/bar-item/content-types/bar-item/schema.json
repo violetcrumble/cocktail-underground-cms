@@ -38,6 +38,9 @@
     },
     "excludeWords": {
       "type": "text"
+    },
+    "brands": {
+      "type": "text"
     }
   }
 }
