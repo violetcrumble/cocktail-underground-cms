@@ -869,7 +869,6 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   attributes: {
     AmazonASIN: Schema.Attribute.String;
     AmazonLink: Schema.Attribute.String;
-    AmazonPhotoURL: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

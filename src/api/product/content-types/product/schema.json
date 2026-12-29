@@ -38,9 +38,6 @@
         "AmazonASIN": {
             "type": "string"
         },
-        "AmazonPhotoURL": {
-            "type": "string"
-        },
         "FeaturedOrder": {
             "type": "integer",
             "min": 1
