@@ -596,6 +596,7 @@ export interface ApiBarItemBarItem extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     matchWords: Schema.Attribute.Text;
     name: Schema.Attribute.String & Schema.Attribute.Required;
+    product: Schema.Attribute.Relation<'oneToOne', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
     sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     updatedAt: Schema.Attribute.DateTime;
